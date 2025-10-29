@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Futsal Grounds</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="header">
+    <h1>Available Futsal Grounds</h1>
+</header>
+
+<main class="grounds-container">
+    {% if grounds %}
+        {% for ground in grounds %}
+            <div class="ground-card">
+                <img src="{{ ground.image.url }}" alt="{{ ground.name }}">
+                <div class="ground-info">
+                    <h2>{{ ground.name }}</h2>
+                    <p><strong>Location:</strong> {{ ground.location }}</p>
+                    <p><strong>Price/hour:</strong> Rs. {{ ground.price_per_hour }}</p>
+                    <p>{{ ground.description }}</p>
+                    <a href="{% url 'book_ground' ground.id %}" class="book-btn">Book Now</a>
+
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="no-grounds">No grounds available at the moment.</p>
+    {% endif %}
+</main>
+
+<footer class="footer">
+    <p>© 2025 Futsal Booking System</p>
+</footer>
+
+</body>
+</html>

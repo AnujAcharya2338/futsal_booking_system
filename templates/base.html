@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futsal Booking System</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>⚽ Futsal Booking System</h1>
+        <nav>
+            <a href="/">Home</a> |
+            <a href="/ground/">Grounds</a> |
+            <a href="/booking/">Bookings</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    {% block content %}
+    {% endblock %}
+
+    <hr>
+
+    <footer>
+        <p>&copy; 2025 Futsal Booking System</p>
+        <p><a href="#">About Us</a> | <a href="#">Contact</a></p>
+        <p>Email: info@futsalbook.com | Phone: +977-9800000000</p>
+    </footer>
+</body>
+</html>

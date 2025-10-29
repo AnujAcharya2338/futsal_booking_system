@@ -1,0 +1,9 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.ground_list, name='ground_list'),
+    path('add/', views.add_ground, name='add_ground'),
+    path('edit/<int:pk>/', views.edit_ground, name='edit_ground'),
+    path('delete/<int:pk>/', views.delete_ground, name='delete_ground'),
+]

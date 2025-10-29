@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Ground</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="header">
+    <h1>Book {{ ground.name }}</h1>
+</header>
+
+<main class="form-container">
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="book-btn">Confirm Booking</button>
+    </form>
+</main>
+
+<footer class="footer">
+    <p>© 2025 Futsal Booking System</p>
+</footer>
+
+</body>
+</html>
