@@ -4,25 +4,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Book Ground</title>
+    <title>Book {{ ground.name }}</title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
+<body class="bg-gray-100 font-sans">
 
-<header class="header">
-    <h1>Book {{ ground.name }}</h1>
+<header class="bg-green-700 text-white p-6 shadow">
+    <div class="container mx-auto">
+        <h1 class="text-2xl font-bold">Futsal Booking System</h1>
+    </div>
 </header>
 
-<main class="form-container">
-    <form method="POST">
+<main class="container mx-auto my-8 px-4">
+    <h2 class="text-3xl font-bold mb-6 text-center">Book {{ ground.name }}</h2>
+
+    <form method="POST" class="max-w-lg mx-auto bg-white p-6 rounded shadow-lg">
         {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit" class="book-btn">Confirm Booking</button>
+        <div class="mb-4">
+            <label class="block font-semibold mb-2">Your Name</label>
+            <input type="text" name="name" class="w-full border border-gray-300 rounded px-3 py-2" required>
+        </div>
+
+        <div class="mb-4">
+            <label class="block font-semibold mb-2">Booking Date</label>
+            <input type="date" name="date" class="w-full border border-gray-300 rounded px-3 py-2" required>
+        </div>
+
+        <div class="mb-4">
+            <label class="block font-semibold mb-2">Time Slot</label>
+            <input type="time" name="time" class="w-full border border-gray-300 rounded px-3 py-2" required>
+        </div>
+
+        <button type="submit" class="bg-green-700 text-white px-4 py-2 rounded hover:bg-green-600">
+            Confirm Booking
+        </button>
     </form>
 </main>
 
-<footer class="footer">
-    <p>© 2025 Futsal Booking System</p>
+<footer class="bg-gray-800 text-white p-6 mt-12 text-center">
+    &copy; 2025 Futsal Booking System
 </footer>
 
 </body>

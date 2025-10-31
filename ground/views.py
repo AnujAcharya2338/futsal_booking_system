@@ -35,3 +35,12 @@ def delete_ground(request, pk):
         ground.delete()
         return redirect('ground_list')
     return render(request, 'delete_ground.html', {'ground': ground})
+
+def ground_list(request):
+    grounds = Ground.objects.all()
+    return render(request, 'ground/ground_list.html', {'grounds': grounds})
+
+def ground_detail(request, ground_id):
+    # For booking a specific ground
+    ground = {'id': ground_id, 'name': f'Ground {ground_id}'}  # replace with DB query if available
+    return render(request, 'bookings/booking.html', {'ground': ground})

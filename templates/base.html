@@ -4,30 +4,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Futsal Booking System</title>
-    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <title>{% block title %}Futsal Booking{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-    <header>
-        <h1>⚽ Futsal Booking System</h1>
-        <nav>
-            <a href="/">Home</a> |
-            <a href="/ground/">Grounds</a> |
-            <a href="/booking/">Bookings</a>
+<body class="bg-gray-100 font-sans">
+
+<!-- Header -->
+<header class="bg-green-700 text-white shadow">
+    <div class="container mx-auto flex justify-between items-center p-4">
+        <div class="flex items-center">
+            <img src="{% static 'images/logo.png' %}" alt="Futsal Logo" class="h-10 w-10 mr-2">
+            <span class="text-2xl font-bold">Futsal Booking</span>
+        </div>
+        <nav class="space-x-6 hidden md:flex">
+            <a href="/" class="hover:text-gray-200 font-semibold">Home</a>
+            <a href="{% url 'ground_list' %}" class="hover:text-gray-200 font-semibold">Ground</a>
+            <a href="/bookings/" class="hover:text-gray-200 font-semibold">Booking</a>
+            <a href="/login/" class="hover:text-gray-200 font-semibold">Login</a>
         </nav>
-    </header>
+        <div class="md:hidden">
+            <button id="mobile-menu-button" class="focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
+                     viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-green-600">
+        <a href="/" class="block px-4 py-2 hover:bg-green-500">Home</a>
+        <a href="{% url 'ground_list' %}" class="block px-4 py-2 hover:bg-green-500">Ground</a>
+        <a href="/bookings/" class="block px-4 py-2 hover:bg-green-500">Booking</a>
+        <a href="/login/" class="block px-4 py-2 hover:bg-green-500">Login</a>
+    </div>
+</header>
 
-    <hr>
+<script>
+    const btn = document.getElementById('mobile-menu-button');
+    const menu = document.getElementById('mobile-menu');
+    btn.addEventListener('click', () => { menu.classList.toggle('hidden'); });
+</script>
 
-    {% block content %}
-    {% endblock %}
+<!-- Main Content -->
+<main class="container mx-auto my-8 px-4">
+    {% block content %}{% endblock %}
+</main>
 
-    <hr>
+<!-- Footer -->
+<footer class="bg-gray-800 text-white p-6 mt-12 text-center">
+    &copy; 2025 Futsal Booking System
+</footer>
 
-    <footer>
-        <p>&copy; 2025 Futsal Booking System</p>
-        <p><a href="#">About Us</a> | <a href="#">Contact</a></p>
-        <p>Email: info@futsalbook.com | Phone: +977-9800000000</p>
-    </footer>
 </body>
 </html>

@@ -1,10 +1,14 @@
-<h1>Welcome to Futsal Booking System</h1>
-<a href="/grounds/">View Grounds</a> |
-<a href="/bookings/">View Bookings</a>
 
-{% extends 'base.html' %}
-
-{% block content %}
-<h2>Welcome to the Futsal Booking System</h2>
-<p>Book futsal grounds easily and manage your schedules effortlessly.</p>
-{% endblock %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Futsal Booking System</title>
+</head>
+<body>
+    <h1>Welcome to Futsal Booking System</h1>
+    
+    
+    <a href="{% url 'ground:grounds_list' %}">View Grounds</a>
+    <a href="{% url 'bookings:create_booking' 1 %}">Book Now</a>
+</body>
+</html>

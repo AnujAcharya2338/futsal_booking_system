@@ -23,8 +23,7 @@
                     <p><strong>Location:</strong> {{ ground.location }}</p>
                     <p><strong>Price/hour:</strong> Rs. {{ ground.price_per_hour }}</p>
                     <p>{{ ground.description }}</p>
-                    <a href="{% url 'book_ground' ground.id %}" class="book-btn">Book Now</a>
-
+                    <a href="{% url 'bookings:book_ground' ground.id %}">Book Now</a>
                 </div>
             </div>
         {% endfor %}
@@ -39,3 +38,4 @@
 
 </body>
 </html>
+
